@@ -115,8 +115,19 @@ export function useCmux() {
   );
 
   const sendText = useCallback(
-    async (surfaceRef: string, text: string) => {
-      await rpc("surface.send_text", { surface_ref: surfaceRef, text });
+    async (text: string, workspaceRef?: string) => {
+      const params: Record<string, unknown> = { text };
+      if (workspaceRef) params.workspace_ref = workspaceRef;
+      await rpc("surface.send_text", params);
+    },
+    [rpc]
+  );
+
+  const sendKey = useCallback(
+    async (key: string, workspaceRef?: string) => {
+      const params: Record<string, unknown> = { key };
+      if (workspaceRef) params.workspace_ref = workspaceRef;
+      await rpc("surface.send_key", params);
     },
     [rpc]
   );
@@ -173,6 +184,7 @@ export function useCmux() {
     focusSurface,
     readText,
     sendText,
+    sendKey,
     getTree,
     listNotifications,
     navigateWorkspace,

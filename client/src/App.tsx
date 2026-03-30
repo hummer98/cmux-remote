@@ -3,6 +3,7 @@ import { Terminal } from "./components/Terminal";
 import { Header } from "./components/Header";
 import { Drawer, SIDEBAR_WIDTH, DESKTOP_BREAKPOINT } from "./components/Drawer";
 import { StatusBar } from "./components/StatusBar";
+import { InputBar } from "./components/InputBar";
 import { useCmux } from "./hooks/useCmux";
 import { useGesture } from "./hooks/useGesture";
 
@@ -20,6 +21,8 @@ export function App() {
     selectWorkspace,
     listPanes,
     readText,
+    sendText,
+    sendKey,
     listNotifications,
     navigateWorkspace,
     navigatePane,
@@ -144,6 +147,16 @@ export function App() {
         />
 
         <Terminal content={termContent} gestureRef={gestureRef} />
+
+        <InputBar
+          onSendText={(text) => {
+            if (currentWorkspace) sendText(text, currentWorkspace);
+          }}
+          onSendKey={(key) => {
+            if (currentWorkspace) sendKey(key, currentWorkspace);
+          }}
+          disabled={status !== "connected"}
+        />
 
         <StatusBar
           status={status}
